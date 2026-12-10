@@ -9,7 +9,15 @@ FORM_APPLY='https://formspree.io/f/meagpdkz'   # Formspree 'applications', added
 FORM_CONTACT='https://formspree.io/f/xoedpbwn'   # Formspree 'contact', added 23 Nov 2026
 EMAIL='info@wearefigures.com'; PHONE='(310) 279-0405'; TEL='+13102790405'
 IG='https://www.instagram.com/we.are.figures/'; IGH='@we.are.figures'   # Instagram, confirmed by Josh 23 Nov 2026
-V='20261124k'
+V='20261210a'
+GTM='GTM-WHJC4DQK'   # Google tag for the Figures Google Ads account (408-838-7533); snippet copied from Google's own install panel, 10 Dec 2026
+GTAG=f'''<script async src="https://www.googletagmanager.com/gtm.js?id={GTM}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+</script>
+'''
 INDEXNOW='4532206c322440ee6a6be0a731770bee'   # IndexNow key; the file /<key>.txt is written at the site root
 PREVIEW=MODE=='preview'
 def U(slug):
@@ -135,7 +143,7 @@ def render(p):
     return f'''<!DOCTYPE html>
 <html lang="en" class="no-js">
 <head>
-<meta charset="utf-8">
+{GTAG}<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{t}</title>
 <meta name="description" content="{dsc}">
@@ -257,6 +265,24 @@ svc_page('strategy-reporting','Marketing Strategy and Reporting for Creators | F
 
 # ---- SERVICES OVERVIEW
 mat=''.join(f'<a class="svc-row" href="{U(s["slug"])}"><h3>{s["name"]}</h3><p>{s["covers"]}.</p><span class="paid"><small>Paid by</small>{s["paid"]}.</span><span class="go">{ARROW}</span></a>' for s in SERVICES)
+# ---- BUSINESS LANDING PAGE (Google Ads, Los Angeles search campaign). Added 10 Dec 2026.
+BIZ='branding-web-design-los-angeles'
+BIZ_INC=[('Three logo directions','We design three different directions for your logo and walk you through each one. You pick one, and we refine it from there.'),
+ ('The full logo set','You get the main logo, a stacked version and a small mark, so there is a version for the sign, the menu, the van and the profile picture.'),
+ ('Colors and type','We choose your colors and your typefaces, check that they are easy to read together, and give you the exact codes.'),
+ ('A brand guidelines document','One document shows how all of it gets used. A printer, a sign maker or a new hire can get it right without calling you.'),
+ ('Every file, ready to use','You get the logos in every format and color, sized for print, for your social pages and for your website.'),
+ ('Your website','We design it and build it, phone first. It gets the pages you need and a clear way for customers to call, book or ask for a quote.'),
+ ('Built to be found','Page titles, descriptions, share images and fast loading are done properly from the first day, so customers and search engines can find you.')]
+BIZ_DESC='Logo design, brand identity and website design for Los Angeles businesses: three logo directions, a full brand kit and a site built phone first.'
+biz_body=page_head('Branding and websites for Los Angeles businesses.','Need a logo that looks established, or a website that brings in calls and bookings? We design the brand, build the site to match, and give you the price in writing before we start.',[('', 'Home'),(None,'Branding and web design')],f'<div class="cta-row"><a class="btn" href="{U("apply")}">Get a price in writing</a><a class="tlink" href="#included">See what is included</a></div>')+f'''
+<section class="band white"><div class="wrap two"><h2>Opening soon, or time for a new look</h2><div class="body"><p>Maybe you are opening soon and need a logo and a website before the first customer walks in. Maybe you have been open for years, and the logo and the site no longer look like the business you run.</p><p>Either way it is one job with a start and an end. We design the brand, write down how to use it, and build a website your customers can find and act on. It is not a monthly commitment.</p></div></div></section>
+<section class="band white" style="padding-top:0" id="included"><div class="wrap"><div class="band-head"><h2>What is included</h2></div><div class="list">{''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a,b in BIZ_INC)}</div></div></section>
+<section class="band white" style="padding-top:0"><div class="wrap"><div class="panel">{BG('midnight',1200,500)}<div><h2>Take the brand, the site, or both</h2><p>Branding and websites are priced per project. We quote it after a short call, and you have the full price in writing before any work starts.</p><p>Most brand packages take one to two weeks. Most websites take one to three weeks, depending on how many pages you need.</p><p><a class="tlink" href="{U('apply')}">Start the application</a></p></div>{SEAL('blue')}</div></div></section>
+<section class="band ice"><div class="wrap"><div class="band-head"><h2>How it works</h2><p>Four steps, and nothing is agreed until you have seen it in writing.</p></div>{steps_html()}<p class="foot-line">Need ads or social media handled too? <a class="tlink" href="{U('services')}">See everything we do.</a></p></div></section>
+{cta('Tell us about the business.','The application takes about two minutes. Where it asks for your main page, your website or your social page is fine. If it looks like a fit, the next step is a 15-minute call.')}'''
+P.append(dict(slug=BIZ,title='Logo, Branding and Web Design in Los Angeles | Figures',desc=BIZ_DESC,og='og-branding-websites.png',ogalt='Branding and websites by Figures, Los Angeles.',body=biz_body,crumb='Branding and web design in Los Angeles',
+  schema=[{"@type":"Service","@id":DOMAIN+'/'+BIZ+"#service","name":"Brand identity and website design","serviceType":"Brand identity and website design","description":BIZ_DESC,"provider":{"@id":DOMAIN+"/#organization"},"areaServed":{"@type":"AdministrativeArea","name":"Los Angeles County, California"},"audience":{"@type":"BusinessAudience","audienceType":"Local businesses in Los Angeles"},"url":DOMAIN+'/'+BIZ,"hasOfferCatalog":{"@type":"OfferCatalog","name":"Branding and websites: what is included","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":a,"description":b}} for a,b in BIZ_INC]}}]))
 P.append(dict(slug='services',title='Services | Ads, Content and Social for Creators | Figures',desc='What Figures does for creators: paid ads, creative direction, branding and websites, content, social media management, and strategy and reporting.',og='og-services.png',ogalt='Figures services: ads, content, social and strategy.',crumb='Services',ptype='CollectionPage',
  body=page_head('Everything your socials need, from one team.','These six services work on their own, and they work better together. Most people start with ads and add the rest as the numbers come in.',[('', 'Home'),(None,'Services')])+f'''
 <section class="band white"><div class="wrap"><div class="band-head"><h2>Side by side</h2></div><div class="svc-rows">{mat}</div></div></section>
@@ -357,13 +383,13 @@ P.append(dict(slug='contact',title='Contact Figures | Los Angeles',desc='Contact
 # ---- LEGAL
 def legal(slug,title,desc,h1,lede,body):
     P.append(dict(slug=slug,title=title,desc=desc,og='og-image.png',ogalt='Figures. We grow when you do.',crumb=h1.rstrip('.'),body=page_head(h1,lede,[('', 'Home'),(None,h1.rstrip('.'))])+f'<section class="band white"><div class="wrap"><div class="prose">{body}</div></div></section>'))
-legal('privacy','Privacy Policy | Figures','How Figures, a division of Scheibe Advisory LLC, collects and uses information sent through wearefigures.com, including the application and contact forms.','Privacy.','What we collect on this site and what we do with it. Last updated November 23, 2026.',f"""
+legal('privacy','Privacy Policy | Figures','How Figures, a division of Scheibe Advisory LLC, collects and uses information sent through wearefigures.com, including the application and contact forms.','Privacy.','What we collect on this site and what we do with it. Last updated December 10, 2026.',f"""
 <p>Figures is a division of Scheibe Advisory LLC, a California limited liability company ("we", "us"). This policy covers this website, wearefigures.com. If you become a client, your agreement with us covers how we handle anything you share during the work.</p>
 <h2>What we collect</h2><ul><li><b>The application form:</b> your name, email and the way you prefer to be reached. If you choose to give them: your phone number, where you are based, a monthly sales range, notes and how you heard about us. We also ask for your main social page and any other pages, what you sell, where people buy it, which services you are interested in and when you want to start.</li><li><b>The contact form:</b> your name, email and message.</li><li><b>Basic server logs:</b> our hosting provider records standard request data such as IP address and browser type to keep the site running and secure.</li></ul>
-<h2>What we do not use</h2><p>This site sets no cookies and runs no analytics, advertising pixels or trackers. The fonts are served from this site, so no font provider sees your visit.</p>
+<h2>Measurement</h2><p>This site loads one Google tag (Google Tag Manager). We use it to see whether our own Google ads lead to an application or a message. It can set cookies, and it sends Google standard request data such as your IP address, your browser and the page you are on. We do not use it to sell your information. You can block it in your browser settings or with a content blocker, and the site works the same without it. The fonts are served from this site, so no font provider sees your visit.</p>
 <h2>How we use it</h2><p>We use what you send to review your application, reply to you and, if we work together, set up the engagement. We look at the public social pages you give us for the same reason. We do not sell your information, and we do not share it for anyone else's marketing.</p>
 <h2>Calls and texts</h2><p>If you ask us to call or text, we use your number only to reply about your application. We do not send marketing texts.</p>
-<h2>Who handles it for us</h2><p>Forms are processed by Formspree, the site is hosted by Vercel, and our email runs on Google Workspace. Each handles data on our behalf under its own terms.</p>
+<h2>Who handles it for us</h2><p>Forms are processed by Formspree, the site is hosted by Vercel, our email runs on Google Workspace, and ad measurement runs on Google Ads. Each handles data on our behalf under its own terms.</p>
 <h2>How long we keep it</h2><p>Applications that do not lead to an engagement are deleted within 12 months. Records for clients are kept as long as the engagement and our legal and tax obligations require.</p>
 <h2>Your choices</h2><p>You can ask us what we hold about you, ask us to correct it or ask us to delete it by emailing <a href="mailto:{EMAIL}">{EMAIL}</a>. Depending on where you live, including California, the law may give you further rights, such as the right to know and the right to delete. We will not treat you differently for using them.</p>
 <h2>Children</h2><p>This site is for adults running a business. We do not knowingly collect information from anyone under 18.</p>

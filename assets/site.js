@@ -92,6 +92,6 @@ $$('form[data-form]').forEach(function(form){var stepsEl=$$('.fstep',form),i=0,b
   var url=form.getAttribute('action'),send=$('.send',form)||$('button[type=submit]',form);msg.classList.remove('is-on');
   if(!url||url.indexOf('REPLACE')>-1){msg.textContent='This form isn\'t connected yet. Please email info@wearefigures.com and we\'ll take it from there.';msg.classList.add('is-on');return}
   send.disabled=true;var old=send.textContent;send.textContent='Sending';
-  fetch(url,{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)}).then(function(r){if(!r.ok)throw 0;form.hidden=true;done.classList.add('is-on');done.scrollIntoView({block:'center'})})
+  fetch(url,{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)}).then(function(r){if(!r.ok)throw 0;try{if(window.gtag)gtag('event','generate_lead',{form_name:/\/apply/.test(location.pathname)?'apply':'contact'})}catch(x){}form.hidden=true;done.classList.add('is-on');done.scrollIntoView({block:'center'})})
   .catch(function(){send.disabled=false;send.textContent=old;msg.textContent='That didn\'t send. Check your connection and try again, or email info@wearefigures.com.';msg.classList.add('is-on')})})});
 })();
