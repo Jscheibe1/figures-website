@@ -9,13 +9,19 @@ FORM_APPLY='https://formspree.io/f/meagpdkz'   # Formspree 'applications', added
 FORM_CONTACT='https://formspree.io/f/xoedpbwn'   # Formspree 'contact', added 23 Nov 2026
 EMAIL='info@wearefigures.com'; PHONE='(310) 279-0405'; TEL='+13102790405'
 IG='https://www.instagram.com/we.are.figures/'; IGH='@we.are.figures'   # Instagram, confirmed by Josh 23 Nov 2026
-V='20261210a'
+V='20261212a'
 GTM='GTM-WHJC4DQK'   # Google tag for the Figures Google Ads account (408-838-7533); snippet copied from Google's own install panel, 10 Dec 2026
+META_PIXEL='1177209538394800'   # Meta pixel (dataset) "Figures Website", created in Ads Manager account 928809329974698 on 12 Dec 2026; fires PageView on every page, Lead when the apply form sends, Contact when the contact form sends
 GTAG=f'''<script async src="https://www.googletagmanager.com/gtm.js?id={GTM}"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){{dataLayer.push(arguments);}}
   gtag('js', new Date());
+</script>
+<script>
+  !function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init','{META_PIXEL}');
+  fbq('track','PageView');
 </script>
 '''
 INDEXNOW='4532206c322440ee6a6be0a731770bee'   # IndexNow key; the file /<key>.txt is written at the site root
@@ -383,10 +389,10 @@ P.append(dict(slug='contact',title='Contact Figures | Los Angeles',desc='Contact
 # ---- LEGAL
 def legal(slug,title,desc,h1,lede,body):
     P.append(dict(slug=slug,title=title,desc=desc,og='og-image.png',ogalt='Figures. We grow when you do.',crumb=h1.rstrip('.'),body=page_head(h1,lede,[('', 'Home'),(None,h1.rstrip('.'))])+f'<section class="band white"><div class="wrap"><div class="prose">{body}</div></div></section>'))
-legal('privacy','Privacy Policy | Figures','How Figures, a division of Scheibe Advisory LLC, collects and uses information sent through wearefigures.com, including the application and contact forms.','Privacy.','What we collect on this site and what we do with it. Last updated December 10, 2026.',f"""
+legal('privacy','Privacy Policy | Figures','How Figures, a division of Scheibe Advisory LLC, collects and uses information sent through wearefigures.com, including the application and contact forms.','Privacy.','What we collect on this site and what we do with it. Last updated December 12, 2026.',f"""
 <p>Figures is a division of Scheibe Advisory LLC, a California limited liability company ("we", "us"). This policy covers this website, wearefigures.com. If you become a client, your agreement with us covers how we handle anything you share during the work.</p>
 <h2>What we collect</h2><ul><li><b>The application form:</b> your name, email and the way you prefer to be reached. If you choose to give them: your phone number, where you are based, a monthly sales range, notes and how you heard about us. We also ask for your main social page and any other pages, what you sell, where people buy it, which services you are interested in and when you want to start.</li><li><b>The contact form:</b> your name, email and message.</li><li><b>Basic server logs:</b> our hosting provider records standard request data such as IP address and browser type to keep the site running and secure.</li></ul>
-<h2>Measurement</h2><p>This site loads one Google tag (Google Tag Manager). We use it to see whether our own Google ads lead to an application or a message, and Google can use it to show our ads again to people who have visited this site. It can set cookies, and it sends Google standard request data such as your IP address, your browser and the page you are on. We do not use it to sell your information. You can block it in your browser settings or with a content blocker, and the site works the same without it. The fonts are served from this site, so no font provider sees your visit.</p>
+<h2>Measurement</h2><p>This site loads two advertising tags: a Google tag (Google Tag Manager) and the Meta Pixel. We use them to see whether our own ads on Google, Facebook and Instagram lead to an application or a message, and Google and Meta can use them to show our ads again to people who have visited this site. They can set cookies, and they send Google and Meta standard request data such as your IP address, your browser and the page you are on. We do not use them to sell your information. You can block them in your browser settings or with a content blocker, and the site works the same without them. The fonts are served from this site, so no font provider sees your visit.</p>
 <h2>How we use it</h2><p>We use what you send to review your application, reply to you and, if we work together, set up the engagement. We look at the public social pages you give us for the same reason. We do not sell your information, and we do not share it for anyone else's marketing.</p>
 <h2>Calls and texts</h2><p>If you ask us to call or text, we use your number only to reply about your application. We do not send marketing texts.</p>
 <h2>Who handles it for us</h2><p>Forms are processed by Formspree, the site is hosted by Vercel, our email runs on Google Workspace, and ad measurement runs on Google Ads. Each handles data on our behalf under its own terms.</p>
