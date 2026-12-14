@@ -9,7 +9,7 @@ FORM_APPLY='https://formspree.io/f/meagpdkz'   # Formspree 'applications', added
 FORM_CONTACT='https://formspree.io/f/xoedpbwn'   # Formspree 'contact', added 23 Nov 2026
 EMAIL='info@wearefigures.com'; PHONE='(310) 279-0405'; TEL='+13102790405'
 IG='https://www.instagram.com/we.are.figures/'; IGH='@we.are.figures'   # Instagram, confirmed by Josh 23 Nov 2026
-V='20261212a'
+V='20261214a'
 GTM='GTM-WHJC4DQK'   # Google tag for the Figures Google Ads account (408-838-7533); snippet copied from Google's own install panel, 10 Dec 2026
 META_PIXEL='1177209538394800'   # Meta pixel (dataset) "Figures Website", created in Ads Manager account 928809329974698 on 12 Dec 2026; fires PageView on every page, Lead when the apply form sends, Contact when the contact form sends
 GTAG=f'''<script async src="https://www.googletagmanager.com/gtm.js?id={GTM}"></script>
